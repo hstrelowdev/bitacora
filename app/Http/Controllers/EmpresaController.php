@@ -26,8 +26,8 @@ class EmpresaController extends Controller
     public function store(Request $request)
     {
         $datos = $request->validate([
-            'rubro_id'    => 'required|exists:rubros,id',
-            'nombre'      => 'required|string|max:255|unique:empresas,nombre',
+            'rubro_id' => 'required|exists:rubros,id',
+            'nombre' => 'required|string|max:255|unique:empresas,nombre',
             'descripcion' => 'nullable|string',
         ]);
 
@@ -49,8 +49,8 @@ class EmpresaController extends Controller
     public function update(Request $request, Empresa $empresa)
     {
         $datos = $request->validate([
-            'rubro_id'    => 'required|exists:rubros,id',
-            'nombre'      => ['required', 'string', 'max:255', Rule::unique('empresas', 'nombre')->ignore($empresa)],
+            'rubro_id' => 'required|exists:rubros,id',
+            'nombre' => ['required', 'string', 'max:255', Rule::unique('empresas', 'nombre')->ignore($empresa)],
             'descripcion' => 'nullable|string',
         ]);
 
