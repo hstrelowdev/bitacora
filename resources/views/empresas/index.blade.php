@@ -23,12 +23,14 @@
             <td>{{ \Illuminate\Support\Str::limit($empresa->descripcion, 60) }}</td>
             <td class="text-end">
                 <a href="{{ route('empresas.edit', $empresa) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                @can('eliminar')
                 <form method="POST" action="{{ route('empresas.destroy', $empresa) }}" class="d-inline"
-                    data-confirmar="¿Eliminar este rubro?" ('¿Eliminar esta empresa?')">
+                    data-confirmar="¿Eliminar esta empresa?">
                     @csrf
                     @method('DELETE')
                     <button class="btn btn-sm btn-outline-danger">Eliminar</button>
                 </form>
+                @endcan
             </td>
         </tr>
         @empty

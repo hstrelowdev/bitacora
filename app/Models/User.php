@@ -15,6 +15,11 @@ class User extends Authenticatable
 
     protected $table = 'usuarios';
 
+    public function esAdmin(): bool
+    {
+        return $this->rol === 'admin';
+    }
+
     public function solicitudesCreadas()
     {
         return $this->hasMany(Solicitud::class, 'creado_por');

@@ -25,12 +25,14 @@
             <td>{{ $empleo->created_at->format('d-m-Y') }}</td>
             <td class="text-end">
                 <a href="{{ route('empleos.edit', $empleo) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                @can('eliminar')
                 <form method="POST" action="{{ route('empleos.destroy', $empleo) }}" class="d-inline"
-                    data-confirmar="¿Eliminar este rubro?" ('¿Eliminar este empleo?')">
+                    data-confirmar="¿Eliminar este empleo?">
                     @csrf
                     @method('DELETE')
                     <button class="btn btn-sm btn-outline-danger">Eliminar</button>
                 </form>
+                @endcan
             </td>
         </tr>
         @empty

@@ -26,7 +26,7 @@ Checklist:
 4. Empleos: crear/editar, validación de empresa/rubro, bloqueo de borrado con solicitudes.
 5. Solicitudes: crear, editar, listar, borrar.
 6. Historial: fila `creada` al crear; una fila por campo modificado; ignora `fecha_cierre`; `fecha_cierre` se setea al terminar y se limpia al reabrir.
-7. Auth: verifica si `/solicitudes` debe ser público (hoy está fuera del grupo `auth`).
+7. Auth: verifica que `/solicitudes` exige sesión y redirige a `/login` (302) sin ella.
 8. Filtros y conteos por estado, fecha y responsable.
 
 Al terminar, entrega una tabla con: caso, resultado (OK/FALLO), evidencia y archivo/línea si aplica. Separa fallos preexistentes de regresiones nuevas.

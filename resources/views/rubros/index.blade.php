@@ -27,12 +27,14 @@
             </td>
             <td class="text-end">
                 <a href="{{ route('rubros.edit', $rubro) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                @can('eliminar')
                 <form method="POST" action="{{ route('rubros.destroy', $rubro) }}" class="d-inline"
-                    data-confirmar="¿Eliminar este rubro?" ('¿Eliminar este rubro?')">
+                    data-confirmar="¿Eliminar este rubro?">
                     @csrf
                     @method('DELETE')
                     <button class="btn btn-sm btn-outline-danger">Eliminar</button>
                 </form>
+                @endcan
             </td>
         </tr>
         @empty

@@ -5,19 +5,40 @@ namespace App\Http\Controllers;
 use App\Models\Empleo;
 use App\Models\Solicitud;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class SolicitudController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $solicitudes = Solicitud::with(['empleo.empresa', 'asignado'])
+        $filtros = $request->validate([
+            'estado' => ['nullable', Rule::in(array_keys(Solicitud::ESTADOS))],
+            'desde' => ['nullable', 'date'],
+            'hasta' => ['nullable', 'date'],
+            'responsable' => ['nullable', Rule::in($this->responsablesPermitidos())],
+        ]);
+
+        $base = $this->consultaFiltrada($filtros);
+
+        $conteos = collect(array_keys(Solicitud::ESTADOS))
+            ->mapWithKeys(fn ($estado) => [
+                $estado => (clone $base)->where('estado', $estado)->count(),
+            ]);
+
+        $solicitudes = (clone $base)
+            ->when($filtros['estado'] ?? null, fn ($consulta, $estado) => $consulta->where('estado', $estado))
+            ->with(['empleo.empresa', 'asignado'])
             ->latest('fecha_solicitud')
             ->latest('id')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('solicitudes.index', compact('solicitudes'));
+        $responsables = User::orderBy('nombre')->get();
+        $filtrosActivos = collect($filtros)->contains(fn ($valor) => filled($valor));
+
+        return view('solicitudes.index', compact('solicitudes', 'conteos', 'responsables', 'filtrosActivos'));
     }
 
     public function create()
@@ -62,6 +83,23 @@ class SolicitudController extends Controller
             'empleos' => Empleo::with('empresa')->orderBy('nombre')->get(),
             'usuarios' => User::orderBy('nombre')->get(),
         ];
+    }
+
+    private function consultaFiltrada(array $filtros): Builder
+    {
+        return Solicitud::query()
+            ->when($filtros['desde'] ?? null, fn ($consulta, $desde) => $consulta->whereDate('fecha_solicitud', '>=', $desde))
+            ->when($filtros['hasta'] ?? null, fn ($consulta, $hasta) => $consulta->whereDate('fecha_solicitud', '<=', $hasta))
+            ->when(($filtros['responsable'] ?? null) === 'sin_asignar', fn ($consulta) => $consulta->whereNull('asignado_a'))
+            ->when(
+                ($filtros['responsable'] ?? null) !== null && $filtros['responsable'] !== 'sin_asignar',
+                fn ($consulta) => $consulta->where('asignado_a', $filtros['responsable'])
+            );
+    }
+
+    private function responsablesPermitidos(): array
+    {
+        return ['sin_asignar', ...User::pluck('id')->map(fn ($id) => (string) $id)->all()];
     }
 
     private function validar(Request $request): array

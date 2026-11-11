@@ -14,7 +14,7 @@ Sistema interno para registrar, asignar y dar seguimiento a solicitudes de traba
 
 ## ✨ Funcionalidades
 
-- CRUD de solicitudes (título, descripción, solicitante, prioridad, estado, asignado a, fecha de cierre).
+- CRUD de solicitudes (título, descripción, solicitante, prioridad, estado, asignado a y fecha de cierre automática).
 - Estados: pendiente, en proceso, terminada.
 - **Historial automático**: cada vez que se crea o modifica una solicitud se guarda una fila por cada campo cambiado (valor anterior y valor nuevo).
 - Filtros y conteos por estado, fecha y responsable.
@@ -169,9 +169,10 @@ php artisan tinker
 
 ```php
 \App\Models\User::create([
-    'name' => 'Admin',
+    'nombre' => 'Admin',
     'email' => 'admin@example.com',
     'password' => bcrypt('password123'),
+    'rol' => 'admin',
 ]);
 ```
 
