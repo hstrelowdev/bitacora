@@ -11,10 +11,11 @@
 - La primera spec vive en `specs/001/error-checklist/specs.md`, documenta los hallazgos del flujo crítico y quedó cerrada el 2026-11-10 con todos corregidos.
 - La spec 002 vive en `specs/002/upload-app/` y documenta el despliegue en alwaysdata Free: `specs.md` con D-06 a D-11, `plan.md` con las fases y `tasks.md` con T-049 a T-068. Las tareas de CI están hechas; la documentación del despliegue en el README quedó diferida y el despliegue manual sigue pendiente.
 - El `README.md` se reorientó el 2026-11-10 como proyecto de aprendizaje: OpenCode + LLM + SDD para avanzar más rápido y repasar PHP/Laravel. No menciona alwaysdata, CI ni el despliegue porque todavía no se implementó.
-- El workflow de CI está en `.github/workflows/tests.yml`: PHP 8.3 con `pdo_sqlite`, `composer install`, `php artisan test` y `vendor/bin/pint --test` en cada push y pull request. Sin Node/npm y sin deploy automático.
+- El workflow de CI en `.github/workflows/tests.yml` usa PHP 8.4 con `pdo_sqlite` y `sqlite3`. En cada push y pull request ejecuta `composer install`, `php artisan test` y `vendor/bin/pint --test`. Sin Node/npm y sin deploy automático.
 - Para que `pint --test` pase en CI se formatearon seis archivos preexistentes (`EmpleoController`, `EmpresaController`, `LoginController`, modelos `Empleo` y `Rubro`, y `DatabaseSeeder`); solo cambiaron espacios e imports, sin lógica.
 
 ### Decisiones importantes
+- El 2026-12-21 se cambió CI de PHP 8.3 a 8.4 porque los componentes de Symfony 8.1 fijados en `composer.lock` requieren PHP 8.4.1 o superior. Se mantuvieron las versiones de las dependencias.
 - La carpeta `commands` se movió a `.opencode/commands/` porque OpenCode descubre los comandos de proyecto en `.opencode/commands/*.md`. Se eliminó un archivo vacío llamado `.opencode` que impedía crear el directorio.
 - `MEMORY.MD` se renombró a `MEMORY.md` para coincidir con las referencias de `AGENTS.md` y del comando `feature`.
 - El frontend real usa `public/css` y `public/js`; Vite/Tailwind solo los usa la vista `welcome`, que no está enrutada.
