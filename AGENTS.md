@@ -1,13 +1,13 @@
 # AGENTS.md — Bitácora de Solicitudes
 Aplicación interna para registrar, asignar y dar seguimiento a solicitudes de trabajo,
-con historial automático de cada cambio. Laravel 13 + PHP 8.3, vistas Blade, Bootstrap 5
-por CDN y SQLite. No hay API ni build de frontend para la aplicación.
+con historial automático de cada cambio. Laravel 13 + PHP 8.3, vistas Blade, CSS propio,
+JavaScript nativo y SQLite. No hay API ni build de frontend para la aplicación.
 
 ## Stack y estructura
-- Backend Laravel 13 (PHP 8.3+); vistas Blade; Bootstrap 5 por CDN; SQLite como única base de datos.
+- Backend Laravel 13 (PHP 8.3+); vistas Blade; CSS propio y JavaScript nativo; SQLite como única base de datos.
 - `routes/web.php` → `app/Http/Controllers` → `app/Models`; una carpeta de vistas por recurso en `resources/views`.
 - Layout principal: `resources/views/layouts/app.blade.php`; componentes Blade en `resources/views/components`.
-- Los assets reales son archivos planos en `public/css` y `public/js`, cargados con `asset()`.
+- Los assets reales son archivos planos en `public/css` y `public/js`, cargados con `asset()`. Las fuentes e iconos son locales en `public/fonts` y `public/icons`.
 - `resources/css`, `resources/js`, `vite.config.js` y Tailwind son scaffold; solo los usa la vista `welcome`, que no está enrutada. No ejecutes `npm run build` para cambios normales de UI.
 
 ## Convenciones
@@ -46,7 +46,7 @@ por CDN y SQLite. No hay API ni build de frontend para la aplicación.
 - ✅ Siempre: actualizar `MEMORY.md` al terminar cada tarea. 
 
 ## Verificación
-- `php artisan test` — suite con SQLite en memoria. Ojo: hay 1 fallo preexistente (`ExampleTest` espera 200 en `/`, pero `/` redirige a `/login` con 302); usa `actingAs()` en tests de feature.
+- `php artisan test` — suite con SQLite en memoria. Usa `actingAs()` en tests de feature.
 - `vendor/bin/pint --dirty` — formato (preset Laravel, sin `pint.json`).
 - Prueba manual: `php artisan serve` y entra con `test@bitacora.test` / `admin1234`.
 - No hay CI, análisis estático ni tests JS. Para reiniciar datos: `php artisan migrate:fresh --seed` (borra todo).

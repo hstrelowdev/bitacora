@@ -1,7 +1,10 @@
 ## Memoria
 
 ### Estado actual
-- `AGENTS.md` está en español y describe el proyecto real: Laravel 13, Blade, Bootstrap por CDN, SQLite e historial automático.
+- `AGENTS.md` está en español y describe el proyecto real: Laravel 13, Blade, CSS propio, JavaScript nativo, SQLite e historial automático.
+- El 2026-12-21 se adaptó el diseño de `newStyle/rediseno-ui-bitacora` a las pantallas existentes. Se retiró Bootstrap, incluida la paginación. Geist, Geist Mono y los iconos SVG de Lucide se sirven desde `public/` con sus licencias. La maqueta queda como referencia sin integrarse al despliegue.
+- Los catálogos abren los formularios Blade de creación y edición en un diálogo lateral. Los enlaces directos funcionan también sin JavaScript. El panel usa la validación 422 de Laravel y deja el mensaje flash para la navegación tras guardar. Los errores se muestran en español también con `APP_LOCALE=en`.
+- Solicitudes conserva los filtros GET, los conteos del controlador y el historial del observer. La fecha de cierre en el formulario es una vista previa. El controlador sigue calculando el valor guardado. No se agregaron módulos de usuarios ni historial global.
 - El comando de OpenCode `feature` vive en `.opencode/commands/feature.md`.
 - El comando `probar-flujo` vive en `.opencode/commands/probar-flujo.md` y estandariza la verificación del flujo crítico.
 - `opencode.json` y `skills-lock.json` están en `.gitignore`; se versiona `opencode.example.json` sin credenciales.
@@ -24,12 +27,12 @@
 - D-06 a D-11 (spec 002) confirmadas el 2026-11-10: despliegue en alwaysdata Free (uso personal); producción arranca con `migrate --seed --force` sin migrar la base local; URL `https://cuenta.alwaysdata.net` con SSL; GitHub Actions solo tests y Pint; `.env` de producción con `APP_ENV=production`, `APP_DEBUG=false`, `DB_DATABASE` absoluto y `SESSION_SECURE_COOKIE=true`; `Idle time = 0`, UptimeRobot cada 5 min y backups con `sqlite3 .backup`.
 
 ### Errores a evitar
-- La suite `php artisan test` está verde (47 tests). `ExampleTest` espera `302` a `/login`; usa `actingAs()` en tests de feature.
+- La suite `php artisan test` está verde (50 tests, incluidos 3 de interfaz). `ExampleTest` espera `302` a `/login`; usa `actingAs()` en tests de feature.
 - No insertar filas en `historial` a mano: lo hace `SolicitudObserver`.
 - En comandos guardados de OpenCode, `@archivo` no adjunta el archivo; hay que pedir explícitamente que se lea (por ejemplo, `lee MEMORY.md`).
 - No commitear `opencode.json`; usar `opencode.example.json` y definir `CONTEXT7_API_KEY` en el entorno.
 - `.agents/skills/local-dates` pertenece al Diario de Estudio, no a Bitácora; no aplicarlo aquí.
-- Los hallazgos de `specs/001/error-checklist/specs.md` quedaron corregidos: `/solicitudes` bajo `auth`, roles aplicados, filtros/conteos, `data-confirmar`, paginación Bootstrap y README con `nombre`.
+- Los hallazgos de `specs/001/error-checklist/specs.md` quedaron corregidos: `/solicitudes` bajo `auth`, roles aplicados, filtros/conteos, `data-confirmar`, paginación y README con `nombre`.
 - El plan de corrección está en `specs/001/error-checklist/plan.md` y las tareas en `specs/001/error-checklist/tasks.md`; la spec 001 está cerrada con D-01 a D-05 aplicadas.
 - Netlify y Vercel no ejecutan PHP/Laravel y no ofrecen SQLite persistente; GitHub Actions no es hosting. El sitio vive en alwaysdata y Actions solo prueba y formatea.
 - En producción, `DB_DATABASE` debe ser una ruta absoluta al archivo SQLite y el `.env` se crea en el servidor; nunca se commitea junto con `database/database.sqlite`.

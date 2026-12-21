@@ -56,16 +56,19 @@ código.
   anterior y valor nuevo.
 - **Protección de borrado**: no se puede eliminar un rubro, empresa o empleo que
   tenga registros dependientes.
-- **Paginación** de 10 registros por página con estilos de Bootstrap 5.
+- **Paginación** de 10 registros por página con una plantilla Blade propia.
+- **Paneles laterales** para crear y editar rubros, empresas y empleos. Los enlaces
+  directos siguen abriendo el mismo formulario en una página completa.
+- **Vista móvil** con menú lateral, filtros desplegables y solicitudes en tarjetas.
 
 ## 🧱 Stack
 
 | Capa | Tecnología |
 |------|------------|
 | Backend | PHP 8.3+ y Laravel 13 |
-| Frontend | Vistas Blade y Bootstrap 5 por CDN |
+| Frontend | Vistas y componentes Blade, CSS propio y JavaScript nativo |
 | Base de datos | SQLite (un archivo local, sin servidor) |
-| Assets | Archivos planos en `public/css` y `public/js` |
+| Assets | Estilos, scripts, fuentes e iconos locales en `public/` |
 | Tests | PHPUnit con SQLite en memoria |
 | Control de versiones | Git + GitHub |
 
@@ -393,7 +396,9 @@ database/
 └── database.sqlite       # Base local (ignorada por Git)
 resources/views/          # Vistas Blade por recurso y componentes
 routes/web.php            # Rutas de la aplicación
-public/css y public/js    # Assets planos cargados con asset()
+public/css y public/js    # Estilos y scripts cargados con asset()
+public/fonts              # Geist y Geist Mono con licencia SIL OFL
+public/icons              # Iconos SVG de Lucide y licencias
 tests/Feature/            # Tests de la aplicación
 specs/                    # Especificaciones, planes y tareas (SDD)
 ```
@@ -412,7 +417,7 @@ specs/                    # Especificaciones, planes y tareas (SDD)
 | No puedo entrar con `test@bitacora.test` | Ejecuta `php artisan migrate --seed` o crea el usuario con Tinker. |
 | Un `gestor` recibe `403` al eliminar | Es el comportamiento esperado: solo `admin` puede eliminar. |
 | Cambios del `.env` no se aplican | Ejecuta `php artisan optimize:clear`. |
-| Estilos rotos o sin cargar | Bootstrap y otros assets se cargan por CDN: revisa tu conexión a internet. |
+| Estilos rotos o sin cargar | Comprueba que el servidor apunte a `public/` y que `/css/app.css` se cargue correctamente. |
 | Error de permisos en `storage/` | `chmod -R 775 storage bootstrap/cache` |
 
 ---

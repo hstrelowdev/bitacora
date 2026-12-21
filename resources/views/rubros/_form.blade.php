@@ -1,27 +1,6 @@
-@csrf
-
-@if ($errors->any())
-<div class="alert alert-danger">
-    <ul class="mb-0">
-        @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-    </ul>
-</div>
-@endif
-
-<div class="mb-3">
-    <label class="form-label" for="nombre">Nombre</label>
-    <input id="nombre" name="nombre" class="form-control"
-        value="{{ old('nombre', $rubro->nombre ?? '') }}">
-</div>
-
-<div class="form-check mb-3">
+<x-campo nombre="nombre" etiqueta="Nombre" :valor="$rubro->nombre ?? ''" placeholder="Ej. Minería" maxlength="100" required />
+<label class="casilla">
     <input type="hidden" name="activo" value="0">
-    <input id="activo" type="checkbox" name="activo" value="1" class="form-check-input"
-        @checked(old('activo', $rubro->activo ?? true))>
-    <label class="form-check-label" for="activo">Activo (aparece en los selects)</label>
-</div>
-
-<button class="btn btn-primary">Guardar</button>
-<a href="{{ route('rubros.index') }}" class="btn btn-link">Cancelar</a>
+    <input type="checkbox" name="activo" value="1" @checked(old('activo', $rubro->activo ?? true))>
+    Activo (disponible al crear empresas y empleos)
+</label>

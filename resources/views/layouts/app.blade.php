@@ -1,42 +1,59 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bitácora de solicitudes</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>@yield('titulo') · Bitácora</title>
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('css/sidebar.css') }}" rel="stylesheet">
-    <script src="{{ asset('js/sidebar.js') }}" defer></script>
-    <script src="{{ asset('js/confirmar.js') }}" defer></script>
+    <script src="{{ asset('js/app.js') }}" defer></script>
     @stack('estilos')
 </head>
-
-<body class="bg-light">
-    <div class="d-flex">
-
-        <x-sidebar />
-
-        <div class="flex-grow-1 contenido">
-            <header class="d-lg-none bg-dark p-2">
-                <button id="toggle-sidebar" type="button" class="btn btn-outline-light btn-sm">
-                    ☰ Menú
-                </button>
-            </header>
-
-            <main class="p-4">
-                @if (session('ok'))
-                <div class="alert alert-success">{{ session('ok') }}</div>
+<body>
+    <x-sidebar />
+    <dialog id="menu-movil" class="lateral" aria-label="Menú de navegación"></dialog>
+    <div class="contenido">
+        @php($recurso = Str::before(request()->route()->getName(), '.'))
+        <header class="barra-superior">
+            <button class="solo-movil boton-icono" id="abrir-menu" aria-label="Abrir menú" aria-haspopup="dialog">
+                <x-icono nombre="Menu" />
+            </button>
+            <nav aria-label="Ruta de navegación">
+                @if ($recurso !== 'solicitudes')
+                    Administración <x-icono nombre="ChevronRight" />
                 @endif
-                @if (session('error'))
-                <div class="alert alert-danger">{{ session('error') }}</div>
-                @endif
-
-                @yield('contenido')
-            </main>
-        </div>
-
+                @unless (request()->routeIs('*.index'))
+                    <a href="{{ route($recurso.'.index') }}">{{ ucfirst($recurso) }}</a>
+                    <x-icono nombre="ChevronRight" />
+                @endunless
+                <span aria-current="page">@yield('ruta', View::getSection('titulo'))</span>
+            </nav>
+        </header>
+        <main>
+            @yield('contenido')
+        </main>
     </div>
-</body>
 
+    @if (session('ok') || session('error'))
+        <div class="aviso {{ session('error') ? 'error' : 'exito' }}" role="{{ session('error') ? 'alert' : 'status' }}">
+            <x-icono :nombre="session('error') ? 'CircleAlert' : 'CircleCheck'" />
+            <span>{{ session('error') ?? session('ok') }}</span>
+            <button type="button" class="boton-icono" aria-label="Cerrar aviso" data-cerrar><x-icono nombre="X" /></button>
+        </div>
+    @endif
+
+    @can('eliminar')
+        <script src="{{ asset('js/confirmar.js') }}" defer></script>
+        <dialog id="confirmacion" aria-labelledby="pregunta" aria-describedby="advertencia">
+            <form method="dialog">
+                <h2 id="pregunta"></h2>
+                <p id="advertencia"></p>
+                <div class="botonera">
+                    <button class="boton secundario" value="cancelar" autofocus>Cancelar</button>
+                    <button class="boton peligro" value="eliminar">Eliminar</button>
+                </div>
+            </form>
+        </dialog>
+    @endcan
+</body>
 </html>

@@ -1,8 +1,9 @@
 @extends('layouts.app')
+@section('titulo', 'Nueva solicitud')
 
 @section('contenido')
-<h1 class="h3">Nueva solicitud</h1>
-<form method="POST" action="{{ route('solicitudes.store') }}">
+<div class="nueva-solicitud">
+    <x-cabecera titulo="Nueva solicitud" descripcion="Registra una solicitud de trabajo para asignarla y hacer su seguimiento." />
     @include('solicitudes._form')
-</form>
+</div>
 @endsection
