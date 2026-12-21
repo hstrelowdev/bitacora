@@ -15,7 +15,7 @@ class LoginController extends Controller
     public function login(Request $request)
     {
         $credenciales = $request->validate([
-            'email'    => 'required|email',
+            'email' => 'required|email',
             'password' => 'required',
         ]);
 

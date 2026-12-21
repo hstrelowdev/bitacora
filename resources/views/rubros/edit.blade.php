@@ -1,9 +1,8 @@
 @extends('layouts.app')
+@section('titulo', 'Editar rubro')
 
 @section('contenido')
-<h1 class="h3">Editar rubro</h1>
-<form method="POST" action="{{ route('rubros.update', $rubro) }}">
-    @method('PUT')
+<x-formulario-catalogo titulo="Editar rubro" recurso="rubros" :registro="$rubro">
     @include('rubros._form')
-</form>
+</x-formulario-catalogo>
 @endsection

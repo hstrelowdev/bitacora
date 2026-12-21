@@ -1,26 +1,91 @@
-.sidebar {
-  width: 250px;
-  height: 100vh;
+.barra-lateral {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 240px;
+  background: var(--fondo);
+  border-right: 1px solid var(--borde);
+  z-index: 20;
+}
+.marca, .marca a, .perfil, .barra-superior, .barra-superior nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.marca { height: 56px; flex: none; padding: 0 16px; justify-content: space-between; }
+.marca a { font-weight: 600; letter-spacing: -.025em; }
+.marca, .perfil { line-height: 1.25; }
+.barra-lateral small { display: block; font-weight: 400; letter-spacing: normal; }
+.barra-lateral nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.barra-lateral nav h2 {
+  text-transform: uppercase;
+  color: var(--tenue);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: .05em;
+  margin: 22px 10px 4px;
+}
+.barra-lateral nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding-inline: 10px;
+  border-radius: 6px;
+  color: var(--tenue);
+  font-weight: 500;
+}
+.barra-lateral nav a:hover { background: var(--suave); color: var(--texto); }
+.barra-lateral nav a[aria-current] { background: var(--seleccion); color: var(--primario-oscuro); }
+.barra-lateral nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  width: 2px;
+  height: 16px;
+  border-radius: 0 2px 2px 0;
+  background: var(--primario);
+}
+.perfil { padding: 12px; border-top: 1px solid var(--borde); font-weight: 500; }
+.perfil .avatar { height: 32px; width: 32px; font-size: 12px; }
+.perfil > div { flex: 1; min-width: 0; }
+.contenido { padding-left: 240px; --margen: 32px; }
+.barra-superior {
   position: sticky;
   top: 0;
-  overflow-y: auto;
-  flex-shrink: 0;
+  z-index: 10;
+  height: 56px;
+  padding-inline: var(--margen);
+  background: var(--fondo);
+  border-bottom: 1px solid var(--borde);
 }
-
-/* Contenedor que va junto al sidebar: permite que las tablas anchas no lo desborden */
-.contenido {
-  min-width: 0;
+.barra-superior nav { gap: 6px; color: var(--tenue); }
+.barra-superior nav .icono { width: 14px; height: 14px; }
+.barra-superior [aria-current] { color: var(--texto); font-weight: 500; }
+.barra-superior a:hover { color: var(--primario); }
+main { margin: 0 auto; padding: 32px var(--margen); max-width: calc(1280px + 2 * var(--margen)); }
+.solo-movil { display: none; }
+#menu-movil { width: min(288px, 85vw); margin: 0 auto 0 0; --entrada: -100%; }
+#menu-movil .barra-lateral { width: 100%; height: 100%; position: static; }
+@media (max-width: 1023px) {
+  .contenido { padding-left: 0; --margen: 24px; }
+  main { padding-block: 24px; }
+  .solo-movil { display: inline-flex; }
+  .barra-superior > button { margin-left: -6px; }
+  .barra-superior > button .icono { width: 20px; height: 20px; }
+  .barra-superior nav { font-size: 13px; flex-wrap: wrap; }
+  body > .barra-lateral { position: static; width: 100%; }
+  body:has(> .barra-lateral) .solo-movil { display: none; }
 }
-
-@media (max-width: 991.98px) {
-  .sidebar {
-    position: fixed;
-    left: -250px;
-    z-index: 1040;
-    transition: left 0.2s;
-  }
-
-  .sidebar.abierto {
-    left: 0;
-  }
+@media (max-width: 639px) {
+  .contenido { --margen: 16px; }
 }

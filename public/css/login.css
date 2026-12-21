@@ -1,3 +1,7 @@
-.login-contenedor {
-  max-width: 420px;
-}
+body { min-height: 100dvh; display: grid; place-items: center; padding: 48px 16px; }
+.acceso { width: min(100%, 384px); text-align: center; }
+.acceso .logo { width: 40px; height: 40px; margin-bottom: 16px; }
+.acceso p { margin: 4px 0 32px; color: var(--tenue); }
+.acceso form { padding: 24px; display: grid; gap: 20px; text-align: left; }
+#password[type="password"] + button .icono:last-child,
+#password[type="text"] + button .icono:first-child { display: none; }

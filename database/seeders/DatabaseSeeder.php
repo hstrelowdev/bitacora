@@ -18,9 +18,9 @@ class DatabaseSeeder extends Seeder
         User::firstOrCreate(
             ['email' => 'test@bitacora.test'],
             [
-                'nombre'   => 'Administrador',
+                'nombre' => 'Administrador',
                 'password' => Hash::make('admin1234'),
-                'rol'      => 'admin',
+                'rol' => 'admin',
             ]
         );
     }

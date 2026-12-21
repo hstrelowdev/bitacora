@@ -20,7 +20,7 @@ class EmpleoController extends Controller
     {
         return view('empleos.create', [
             'empresas' => Empresa::orderBy('nombre')->get(),
-            'rubros'   => Rubro::where('activo', true)->orderBy('nombre')->get(),
+            'rubros' => Rubro::where('activo', true)->orderBy('nombre')->get(),
         ]);
     }
 
@@ -34,9 +34,9 @@ class EmpleoController extends Controller
     public function edit(Empleo $empleo)
     {
         return view('empleos.edit', [
-            'empleo'   => $empleo,
+            'empleo' => $empleo,
             'empresas' => Empresa::orderBy('nombre')->get(),
-            'rubros'   => Rubro::where('activo', true)
+            'rubros' => Rubro::where('activo', true)
                 ->orWhere('id', $empleo->rubro_id)
                 ->orderBy('nombre')
                 ->get(),
@@ -65,9 +65,9 @@ class EmpleoController extends Controller
     private function validar(Request $request): array
     {
         return $request->validate([
-            'empresa_id'  => 'required|exists:empresas,id',
-            'rubro_id'    => 'required|exists:rubros,id',
-            'nombre'      => 'required|string|max:255',
+            'empresa_id' => 'required|exists:empresas,id',
+            'rubro_id' => 'required|exists:rubros,id',
+            'nombre' => 'required|string|max:255',
             'descripcion' => 'nullable|string',
         ]);
     }

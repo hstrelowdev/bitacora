@@ -1,21 +1,27 @@
-<aside id="sidebar" class="sidebar bg-dark text-white d-flex flex-column p-3">
-    <a href="/" class="fs-5 fw-semibold text-white text-decoration-none">Bitácora</a>
-    <hr class="border-secondary">
-
-    <ul class="nav nav-pills flex-column gap-1 mb-auto">
-        <li class="text-uppercase small text-secondary mt-1 mb-1">Catálogos</li>
-        <x-sidebar-link ruta="rubros.index">Rubros</x-sidebar-link>
-        <li class="text-uppercase small text-secondary mt-1 mb-1">Gestión</li>
-<x-sidebar-link ruta="solicitudes.index">Solicitudes</x-sidebar-link>
-        <li class="text-uppercase small text-secondary mt-3 mb-1">Empresas</li>
-        <x-sidebar-link ruta="empresas.index">Empresas</x-sidebar-link>
-        <x-sidebar-link ruta="empleos.index">Empleos</x-sidebar-link>
-    </ul>
-
-    <hr class="border-secondary">
-    <div class="small mb-2">{{ auth()->user()->nombre }}</div>
-    <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button class="btn btn-sm btn-outline-light w-100">Salir</button>
-    </form>
+<aside class="barra-lateral" id="barra-lateral">
+    <div class="marca">
+        <a href="{{ route('solicitudes.index') }}" aria-label="Bitácora, ir a solicitudes">
+            <span class="logo"><x-icono nombre="NotebookTabs" /></span>
+            <span>Bitácora<small>Gestión de solicitudes</small></span>
+        </a>
+        <button type="button" class="solo-movil boton-icono" data-cerrar aria-label="Cerrar menú"><x-icono nombre="X" /></button>
+    </div>
+    <nav aria-label="Navegación principal">
+        <x-sidebar-link recurso="solicitudes" icono="ClipboardList">Solicitudes</x-sidebar-link>
+        <h2>Administración</h2>
+        <x-sidebar-link recurso="rubros" icono="Tags">Rubros</x-sidebar-link>
+        <x-sidebar-link recurso="empresas" icono="Building2">Empresas</x-sidebar-link>
+        <x-sidebar-link recurso="empleos" icono="Briefcase">Empleos</x-sidebar-link>
+    </nav>
+    <div class="perfil">
+        <x-avatar :nombre="auth()->user()->nombre" />
+        <div>
+            <span class="recorte">{{ auth()->user()->nombre }}</span>
+            <small>{{ auth()->user()->esAdmin() ? 'Administrador' : 'Gestor' }}</small>
+        </div>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="boton-icono" aria-label="Cerrar sesión" title="Cerrar sesión"><x-icono nombre="LogOut" /></button>
+        </form>
+    </div>
 </aside>

@@ -1,36 +1,32 @@
-.historial-lista {
-    list-style: none;
-    padding-left: 1rem;
-    border-left: 2px solid var(--bs-border-color);
+.historial header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.historial ol { list-style: none; padding: 20px; }
+.historial li { position: relative; display: flex; gap: 12px; color: var(--tenue); overflow-wrap: anywhere; }
+.historial li:not(:last-child) { padding-bottom: 24px; }
+.historial li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 32px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--borde);
 }
-
-.historial-item {
-    position: relative;
-    padding: 0.5rem 0 0.5rem 1rem;
+.historial strong { color: var(--texto); }
+.autor { position: relative; align-self: start; }
+.autor .icono {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--panel);
 }
-
-.historial-item::before {
-    content: "";
-    position: absolute;
-    left: -1.4rem;
-    top: 0.9rem;
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    background: var(--bs-primary);
-}
-
-.historial-fecha {
-    color: var(--bs-secondary-color);
-    font-size: 0.85rem;
-    margin-right: 0.5rem;
-}
-
-.historial-usuario {
-    font-weight: 600;
-    margin-right: 0.5rem;
-}
-
-.historial-vacio {
-    color: var(--bs-secondary-color);
+.cambio { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.valor { padding: 3px 8px; border-radius: 6px; background: var(--fondo); border: 1px solid var(--borde); color: var(--texto); font-size: 12px; }
+.historial time { display: block; margin-top: 6px; }
+@media (min-width: 1280px) {
+  .historial { position: sticky; top: 80px; }
+  .historial ol { max-height: max(160px, 100dvh - 192px); overflow-y: auto; }
 }
